@@ -41,8 +41,9 @@ jobs:
       - name: Setup Python and generate offline assets
         run: |
           python3 scripts/gen_content_pack.py
-          python3 -m pip install --quiet edge-tts
-          python3 scripts/gen_audio.py
+          python3 -m venv /tmp/zhiliao-venv
+          /tmp/zhiliao-venv/bin/pip install --quiet edge-tts
+          /tmp/zhiliao-venv/bin/python scripts/gen_audio.py
 
       # Tauri 自带 bundle_dmg.sh 在新 macOS 上偶发失败；下一步会校验 .app 是否存在并兜底打包
       - name: Build Tauri app (universal)
