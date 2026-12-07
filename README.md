@@ -11,7 +11,7 @@
 - **语块优先**：单词与词组/搭配/习语同等地位（词表 2968 条，单词 1457、语块 1511）
 - **AI 可选**：AI 属于服务层，未配置服务商或断网时，学习/训练/复习完整可用
 
-## 当前功能（v0.3.5）
+## 当前功能（v0.3.6）
 
 - 2968 条词表内置，首次启动自动导入本地 SQLite
 - 2968 条例句与中文翻译已预生成（`scripts/gen_examples_ai.py` 用 AI 按真实使用场景生成，`examples_ai.jsonl` 为权威数据源并固化进词库种子；`gen_examples.py` 负责回填，无模板兜底（缺例句会明确报错））
@@ -67,8 +67,8 @@ git remote add origin https://github.com/<你的用户名>/zhiliao.git
 git push -u origin main
 
 # 3. 打 tag 触发 GitHub Actions 自动构建并上传 dmg
-git tag v0.3.5
-git push origin v0.3.5
+git tag v0.3.6
+git push origin v0.3.6
 ```
 
 HTTPS 推送需要在 GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) 勾选 `repo` 生成 token；也可改用 SSH 远端（`git@github.com:<用户>/zhiliao.git`，需先生成并添加 SSH key），或安装 `gh` 后执行 `gh auth login` 走浏览器授权。
@@ -107,7 +107,8 @@ xattr -cr /Applications/知了.app
 ## 验证状态
 
 - Rust 单元测试 47 项 + 集成测试 5 项全部通过（评级判定、遗忘降级、解锁阈值、误点纠错、AI 库增删激活、阅读生成、输出评分、句子银行、难度自适应、内容包取题）
-- 前端 TypeScript 构建通过；v0.3.5 DMG 57MB 打包并挂载验证
+- 前端 TypeScript 构建通过；v0.3.6 DMG 57MB 打包并挂载验证
+- v0.3.6 修复：窗口变窄时按钮文字换行（统一 `white-space: nowrap` + 禁止 flex 压缩）
 - 内容包 41552 道客观题覆盖全部 2968 词，空 `item_id` 为 0，短语挖空病句已修复
 - macOS 真机确认：发音与语速、语音输入、深色模式、AI 短文/评分、派生词展示、三种题型展示均正常
 - 数据校验：11 个字段零空值，10% 抽检例句含目标词 100%，2968 条发音文件全部生成
