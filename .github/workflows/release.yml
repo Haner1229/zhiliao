@@ -32,6 +32,7 @@ jobs:
         run: |
           swiftc -O src-tauri/asr/zhiliao_asr.swift -o /tmp/zhiliao_asr_aarch64 -target arm64-apple-macos11
           swiftc -O src-tauri/asr/zhiliao_asr.swift -o /tmp/zhiliao_asr_x86_64 -target x86_64-apple-macos11
+          mkdir -p src-tauri/binaries
           lipo -create /tmp/zhiliao_asr_aarch64 /tmp/zhiliao_asr_x86_64 -o src-tauri/binaries/zhiliao_asr-universal-apple-darwin
           chmod +x src-tauri/binaries/zhiliao_asr-universal-apple-darwin
           ls -lh src-tauri/binaries/
